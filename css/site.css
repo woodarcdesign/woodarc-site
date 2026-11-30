@@ -403,3 +403,6 @@ html[data-lang="en"] .signs3 figure.drawing figcaption b::after{content:" · dra
   .contact .mail{margin:22px 0}
   .contact .facts{margin-top:28px}
 }
+.feature .panel .shot.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--paper)}
+.feature .panel .shot.duo img{aspect-ratio:3/4;height:100%;object-fit:cover;object-position:52% 60%}
+.feature .panel .shot.duo img.r{object-position:78% 45%}
