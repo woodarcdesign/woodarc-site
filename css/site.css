@@ -362,3 +362,9 @@ html[data-lang="en"] .signs3 figure.drawing figcaption b::after{content:" · dra
 .order-pick b{display:block;font-size:16px}
 .order-pick span{color:var(--muted);font-size:14px}
 .order-pick a{display:inline-block;margin-top:4px;font-size:14px;color:var(--oak)}
+
+/* Option chips on the signs page */
+.chips{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:inline-flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600}
+.chips li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--oak)}
+@media (max-width:560px){.phero .btns{margin-top:18px}}
