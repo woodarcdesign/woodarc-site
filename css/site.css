@@ -344,3 +344,21 @@ html[data-lang="en"] .signs3 figure.drawing figcaption b::after{content:" · dra
 .wingrid{position:relative;z-index:1}
 .hero .showcase:has(.wingrid){max-width:520px}
 @media (max-width:900px){.hero .showcase:has(.wingrid){width:min(320px,80vw)}}
+/* Clickable sign cards with price (Nov 2026) */
+.signs3 a.card{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;box-shadow:var(--shadow);overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.signs3 a.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(43,36,32,.06),0 24px 48px -22px rgba(43,36,32,.45)}
+.signs3 a.card.real img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.signs3 a.card.drawing{padding-top:26px}
+.signs3 a.card.drawing img{margin:auto;max-height:220px;object-fit:contain;padding:0 22px}
+.signs3 .cap{padding:14px 20px 16px;display:grid;gap:4px;font-size:14px;margin-top:auto}
+.signs3 .cap .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.signs3 .cap b{color:var(--ink);font-weight:600;font-size:15px}
+.signs3 .cap .price{color:var(--ink);font-weight:600;white-space:nowrap}
+.signs3 .cap .size{color:var(--muted)}
+.signs3 .cap .go{color:var(--oak);font-weight:600;white-space:nowrap}
+.gallery>.wrap>.note{font-size:14.5px;color:var(--muted);margin:18px 0 0}
+.order-pick{display:flex;gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:22px;box-shadow:var(--shadow)}
+.order-pick img{width:120px;height:90px;object-fit:cover;border-radius:10px;flex:none}
+.order-pick b{display:block;font-size:16px}
+.order-pick span{color:var(--muted);font-size:14px}
+.order-pick a{display:inline-block;margin-top:4px;font-size:14px;color:var(--oak)}
