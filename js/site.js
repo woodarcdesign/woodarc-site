@@ -22,6 +22,23 @@
   if(!form) return;
   var pre=new URLSearchParams(location.search).get('hva');
   if(pre&&form.hva.querySelector('option[value="'+pre+'"]')) form.hva.value=pre;
+  // chosen sign design from the signs page (?design=...&str=...&pris=...&bilde=...)
+  var P=new URLSearchParams(location.search), dz=P.get('design');
+  if(dz){
+    dz=dz.slice(0,60); var st=(P.get('str')||'').slice(0,40), pr=(P.get('pris')||'').replace(/[^0-9]/g,'');
+    var im=(P.get('bilde')||'').replace(/[^a-z0-9-]/g,'');
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    form.hva.value='skilt';
+    if(st&&!form.storrelse.value) form.storrelse.value=st;
+    if(!form.ide.value) form.ide.value=en?('I would like the '+dz+' sign'+(st?', standard size '+st:'')+'.'):('Jeg vil gjerne ha skiltet «'+dz+'»'+(st?', standardstørrelse '+st:'')+'.');
+    var pick=document.createElement('div'); pick.className='order-pick';
+    var t=document.createElement('div'), b=document.createElement('b'); b.textContent=dz; t.appendChild(b);
+    var sp=document.createElement('span'); sp.textContent=(st?st+' · ':'')+(pr?(en?'from ':'fra ')+pr+' kr':''); t.appendChild(sp);
+    var a=document.createElement('a'); a.href='../skilt/'; a.textContent=en?'← Choose another design':'← Velg et annet design'; t.appendChild(document.createElement('br')); t.appendChild(a);
+    if(im){var i=document.createElement('img'); i.src='../img/'+im+(im==='sign-kids'?'.png':'.jpg'); i.alt=''; pick.appendChild(i);}
+    pick.appendChild(t); form.insertBefore(pick,form.firstChild);
+    var tx=form.tekst; if(tx) setTimeout(function(){tx.focus({preventScroll:true})},0);
+  }
   // chosen cutting board from the configurator (?valg=...)
   var B=window.WoodArcBoard, board=null;
   if(B&&new URLSearchParams(location.search).get('valg')){
