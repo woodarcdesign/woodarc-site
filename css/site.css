@@ -406,3 +406,9 @@ html[data-lang="en"] .signs3 figure.drawing figcaption b::after{content:" · dra
 .feature .panel .shot.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--paper)}
 .feature .panel .shot.duo img{aspect-ratio:3/4;height:100%;object-fit:cover;object-position:52% 60%}
 .feature .panel .shot.duo img.r{object-position:78% 45%}
+.wingrid>a,.wingrid .w-small>a{display:contents}
+.wingrid img{transition:filter .2s}
+.wingrid a:hover img{filter:brightness(1.06)}
+a.panel{text-decoration:none;color:inherit;cursor:pointer}
+a.panel .shot img,a.panel .tile img{transition:transform .35s}
+a.panel:hover .shot img,a.panel:hover .tile img{transform:scale(1.03)}
