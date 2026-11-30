@@ -369,3 +369,37 @@ html[data-lang="en"] .signs3 figure.drawing figcaption b::after{content:" · dra
 .chips li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--oak)}
 @media (max-width:560px){.phero .btns{margin-top:18px}}
 .maker-note{font-size:14px;color:var(--muted);margin:12px 0 0}
+
+/* phone: compact home page */
+@media (max-width:640px){
+  .hero{padding:28px 0 40px}
+  .hero .wrap{gap:28px}
+  .hero .btns{margin-top:24px}
+  .facts-row{margin-top:26px;gap:12px 24px}
+  .services{padding:0 0 44px}
+  .svc{gap:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px;box-shadow:var(--shadow)}
+  .svc article{display:grid;grid-template-columns:38px 1fr;column-gap:14px;align-items:start;background:none;border:0;border-radius:0;box-shadow:none;padding:14px 0}
+  .svc article+article{border-top:1px solid var(--line)}
+  .svc .ico{grid-row:span 2;width:38px;height:38px;border-radius:10px;margin:2px 0 0}
+  .svc .ico svg{width:20px;height:20px}
+  .svc .n{display:none}
+  .svc h3{font-size:16.5px;margin:0 0 2px}
+  .svc p{font-size:14.5px;line-height:1.45}
+  .work{padding:0 0 56px}
+  .work-head{margin-bottom:22px}
+  .feature{margin-bottom:16px;border-radius:20px}
+  .feature .txt{padding:22px 22px 24px}
+  .feature h3{margin:0 0 4px}
+  .feature .sub{margin:0 0 10px}
+  .feature .btns{margin-top:18px}
+  .feature .panel{padding:14px}
+  .feature .panel .tile{padding:18px}
+  .feature .panel .tile img{max-height:160px}
+  .mini{margin-bottom:16px}
+  .band{padding:26px 22px;border-radius:20px;gap:18px}
+  .dark{padding:56px 0}
+  .dark .steps{display:none}
+  .contact{padding:64px 0 56px}
+  .contact .mail{margin:22px 0}
+  .contact .facts{margin-top:28px}
+}
