@@ -398,7 +398,7 @@ html[data-lang="en"] .signs3 figure.drawing figcaption b::after{content:" · dra
   .mini{margin-bottom:16px}
   .band{padding:26px 22px;border-radius:20px;gap:18px}
   .dark{padding:56px 0}
-  .dark .steps{display:none}
+  #om .steps{display:none}
   .contact{padding:64px 0 56px}
   .contact .mail{margin:22px 0}
   .contact .facts{margin-top:28px}
