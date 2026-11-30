@@ -315,3 +315,19 @@ figcaption b{color:var(--ink);font-weight:600}
 .cfg-card a{color:var(--oak);font-weight:600;font-size:14px}
 @media (max-width:560px){.cfg-card{grid-template-columns:1fr}}
 .cfg-attach{margin:0 0 12px;padding:10px 12px;background:#FBF4EA;border:1px solid var(--oak);border-radius:10px;font-size:13.5px;font-weight:500}
+
+/* Sign gallery with real photos (Nov 2026) */
+.signs3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.signs3 figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;box-shadow:var(--shadow);overflow:hidden}
+.signs3 figure.real img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.signs3 figure.drawing{padding:26px 22px 0}
+.signs3 figure.drawing img{margin:auto;max-height:220px;object-fit:contain}
+.signs3 figcaption{margin:0;padding:14px 22px 18px}
+.signs3 figure.drawing figcaption{padding:14px 0 18px}
+.signs3 figure.drawing figcaption b::after{content:" · tegning";font-weight:400;color:var(--muted)}
+html[data-lang="en"] .signs3 figure.drawing figcaption b::after{content:" · drawing"}
+.scenes{padding:0 0 100px}
+.scenes .sec-h2{margin-bottom:26px}
+.scenes .note{font-size:14.5px;color:var(--muted);margin:16px 0 0}
+@media (max-width:900px){.signs3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.signs3{grid-template-columns:1fr}}
