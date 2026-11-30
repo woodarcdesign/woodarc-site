@@ -412,3 +412,6 @@ html[data-lang="en"] .signs3 figure.drawing figcaption b::after{content:" · dra
 a.panel{text-decoration:none;color:inherit;cursor:pointer}
 a.panel .shot img,a.panel .tile img{transition:transform .35s}
 a.panel:hover .shot img,a.panel:hover .tile img{transform:scale(1.03)}
+.signs3 .card{scroll-margin-top:110px}
+.signs3 .card:target{animation:pickme 2.4s ease-out 1}
+@keyframes pickme{0%,35%{box-shadow:0 0 0 4px var(--oak),0 18px 40px -20px rgba(43,36,32,.5)}100%{box-shadow:0 0 0 0 transparent}}
