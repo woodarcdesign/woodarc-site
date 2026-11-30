@@ -368,3 +368,4 @@ html[data-lang="en"] .signs3 figure.drawing figcaption b::after{content:" · dra
 .chips li{display:inline-flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600}
 .chips li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--oak)}
 @media (max-width:560px){.phero .btns{margin-top:18px}}
+.maker-note{font-size:14px;color:var(--muted);margin:12px 0 0}
