@@ -26,14 +26,14 @@
   var P=new URLSearchParams(location.search), dz=P.get('design');
   if(dz){
     dz=dz.slice(0,60); var st=(P.get('str')||'').slice(0,40), pr=(P.get('pris')||'').replace(/[^0-9]/g,'');
-    var im=(P.get('bilde')||'').replace(/[^a-z0-9-]/g,'');
+    var im=(P.get('bilde')||'').replace(/[^a-z0-9-]/g,''), mn=(P.get('min')||'').replace(/[^0-9]/g,'');
     var en=document.documentElement.getAttribute('data-lang')==='en';
     form.hva.value='skilt';
     if(st&&!form.storrelse.value) form.storrelse.value=st;
-    if(!form.ide.value) form.ide.value=en?('I would like the '+dz+' sign'+(st?', standard size '+st:'')+'.'):('Jeg vil gjerne ha skiltet «'+dz+'»'+(st?', standardstørrelse '+st:'')+'.');
+    if(!form.ide.value) form.ide.value=en?('I would like the '+dz+' sign'+(st?', standard size '+st:'')+(mn?', '+mn+' pieces (minimum)':'')+'.'):('Jeg vil gjerne ha skiltet «'+dz+'»'+(st?', standardstørrelse '+st:'')+(mn?', '+mn+' stk (minimum)':'')+'.');
     var pick=document.createElement('div'); pick.className='order-pick';
     var t=document.createElement('div'), b=document.createElement('b'); b.textContent=dz; t.appendChild(b);
-    var sp=document.createElement('span'); sp.textContent=(st?st+' · ':'')+(pr?(en?'from ':'fra ')+pr+' kr':''); t.appendChild(sp);
+    var sp=document.createElement('span'); sp.textContent=(st?st+' · ':'')+(pr?(en?'from ':'fra ')+pr+' kr'+(mn?(en?'/pc · min. '+mn+' pcs':'/stk · min. '+mn+' stk'):''):''); t.appendChild(sp);
     var a=document.createElement('a'); a.href='../skilt/'; a.textContent=en?'← Choose another design':'← Velg et annet design'; t.appendChild(document.createElement('br')); t.appendChild(a);
     if(im){var i=document.createElement('img'); i.src='../img/'+im+(im==='sign-kids'?'.png':'.jpg'); i.alt=''; pick.appendChild(i);}
     pick.appendChild(t); form.insertBefore(pick,form.firstChild);
