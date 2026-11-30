@@ -60,9 +60,9 @@
       t.contact+': '+form.kontakt.value.trim(),
       '',t.end].filter(function(x){return x!==null});
     var body=lines.join('\n'), subject=t.subj+': '+what+' – '+form.navn.value.trim();
-    document.getElementById('fallback-text').value='Til: woodarcdesign@gmail.com\nEmne: '+subject+'\n\n'+body;
+    document.getElementById('fallback-text').value='Til: post@woodarc.no\nEmne: '+subject+'\n\n'+body;
     document.getElementById('fallback').hidden=false;
-    location.href='mailto:woodarcdesign@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    location.href='mailto:post@woodarc.no?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   });
   function alertBox(msg){var a=document.getElementById('formmsg');if(!a){a=document.createElement('p');a.id='formmsg';a.className='formmsg';a.setAttribute('role','alert');form.querySelector('.submit').prepend(a)}a.textContent=msg;a.hidden=!msg}
   document.getElementById('copybtn').addEventListener('click',function(){
