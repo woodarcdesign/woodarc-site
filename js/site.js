@@ -17,6 +17,16 @@
   function onScroll(){bar.classList.toggle('scrolled',window.scrollY>8)}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
+  // phone menu
+  var mb=bar.querySelector('.menu-btn');
+  function menu(open){bar.classList.toggle('open',open);if(mb)mb.setAttribute('aria-expanded',open?'true':'false')}
+  if(mb){
+    mb.addEventListener('click',function(e){e.stopPropagation();menu(!bar.classList.contains('open'))});
+    bar.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+    document.addEventListener('click',function(e){if(!bar.contains(e.target))menu(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+  }
+
   // order form: builds an email the visitor sends from their own mail program
   var form=document.getElementById('orderform');
   if(!form) return;
