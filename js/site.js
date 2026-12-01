@@ -11,6 +11,7 @@
   }
   function set(l){root.setAttribute('data-lang',l);root.setAttribute('lang',l);try{localStorage.setItem(key,l)}catch(e){}applyLang()}
   document.querySelectorAll('[data-l]').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-l'))})});
+  document.querySelectorAll('.lang-btn').forEach(function(b){b.addEventListener('click',function(){set(lang()==='en'?'nb':'en')})});
   applyLang();
 
   var bar=document.getElementById('bar');
