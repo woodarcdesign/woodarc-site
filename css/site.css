@@ -438,3 +438,12 @@ a.panel:hover .shot img,a.panel:hover .tile img{transform:scale(1.03)}
   .bar.open .menu-btn .bars{display:none}
   .bar.open .menu-btn .x{display:block}
 }
+/* phone: one language button that shows the other language */
+.lang-btn{display:none;width:42px;height:42px;border:1px solid var(--line);background:var(--paper);border-radius:12px;align-items:center;justify-content:center;cursor:pointer;color:var(--walnut);font:600 13.5px Inter,sans-serif;letter-spacing:.02em;padding:0;flex:none}
+html[data-lang="nb"] .lang-btn .to-nb,html[data-lang="en"] .lang-btn .to-en{display:none}
+@media (max-width:900px){
+  .lang-btn{display:inline-flex}
+  .tools .seg{display:none}
+  .brand img{height:44px}
+  .top{gap:12px}
+}
