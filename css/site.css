@@ -415,3 +415,26 @@ a.panel:hover .shot img,a.panel:hover .tile img{transform:scale(1.03)}
 .signs3 .card{scroll-margin-top:110px}
 .signs3 .card:target{animation:pickme 2.4s ease-out 1}
 @keyframes pickme{0%,35%{box-shadow:0 0 0 4px var(--oak),0 18px 40px -20px rgba(43,36,32,.5)}100%{box-shadow:0 0 0 0 transparent}}
+/* phone: one-row header, menu behind a button */
+.menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line);background:var(--paper);border-radius:12px;align-items:center;justify-content:center;cursor:pointer;color:var(--walnut);padding:0}
+.menu-btn svg{width:22px;height:22px}
+.menu-btn .x{display:none}
+.top nav .nav-cta{display:none}
+.ibtn{display:none;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--paper);border-radius:12px;color:var(--walnut)}
+.ibtn svg{width:21px;height:21px}
+@media (max-width:900px){
+  .top{flex-wrap:nowrap;padding:12px 20px;position:relative}
+  .menu-btn{display:inline-flex;flex:none}
+  .ibtn{display:inline-flex;flex:none}
+  .top{gap:10px}
+  .tools{gap:8px}
+  .brand img{height:38px}
+  .top nav{display:none;position:absolute;left:12px;right:12px;width:auto;top:calc(100% + 6px);flex-direction:column;gap:0;margin:0;padding:8px;font-size:16.5px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 50px -24px rgba(43,36,32,.45);overflow:visible;white-space:normal}
+  .top nav a{padding:13px 14px;border-radius:10px}
+  .top nav a+a{border-top:1px solid var(--line)}
+  .top nav a[aria-current="page"]{background:var(--sand)}
+  .top nav .nav-cta{display:block;margin-top:8px;border-top:0!important;text-align:center;background:var(--walnut);color:#fff!important;font-weight:600}
+  .bar.open .top nav{display:flex}
+  .bar.open .menu-btn .bars{display:none}
+  .bar.open .menu-btn .x{display:block}
+}
