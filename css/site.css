@@ -475,3 +475,8 @@ footer .foot-info a:hover{color:#fff;text-decoration:underline}
 
 .submit p.legal-note{flex-basis:100%;font-size:13.5px;color:var(--ink)}
 .submit p.legal-note a{color:var(--oak)}
+
+/* kids' plates */
+.kids-hero{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);box-shadow:var(--shadow);margin-top:36px}
+.signs3.sq a.card.real img{aspect-ratio:1/1}
+.photos.sq img{aspect-ratio:1/1}
