@@ -480,3 +480,8 @@ footer .foot-info a:hover{color:#fff;text-decoration:underline}
 .kids-hero{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);box-shadow:var(--shadow);margin-top:36px}
 .signs3.sq a.card.real img{aspect-ratio:1/1}
 .photos.sq img{aspect-ratio:1/1}
+
+.tools .btn{white-space:nowrap}
+@media (min-width:901px) and (max-width:1180px){.top{gap:18px;padding:14px 20px}.top nav{gap:18px;font-size:14.5px}}
+.top nav a{white-space:nowrap}
+@media (min-width:901px) and (max-width:1020px){.top{gap:12px}.top nav{gap:13px;font-size:13.5px}}
