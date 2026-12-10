@@ -31,6 +31,7 @@
   // order form: builds an email the visitor sends from their own mail program
   var form=document.getElementById('orderform');
   if(!form) return;
+  var lev=null;
   var pre=new URLSearchParams(location.search).get('hva');
   if(pre&&form.hva.querySelector('option[value="'+pre+'"]')) form.hva.value=pre;
   // chosen sign design from the signs page (?design=...&str=...&pris=...&bilde=...)
@@ -43,7 +44,7 @@
     form.hva.value=kid?'barnetallerken':'skilt';
     if(kid&&form.treslag) form.treslag.value='bok';
     if(st&&!form.storrelse.value) form.storrelse.value=st;
-    if(kid&&!form.ide.value) form.ide.value=en?('I would like the '+dz+' kids\' plate. The name is in the text field.'):('Jeg vil gjerne ha barnetallerkenen «'+dz+'». Navnet står i tekstfeltet.');
+    if(kid&&!form.ide.value) form.ide.value=(dz==='Barnetallerken')?(en?'I would like a kids\' plate. Animal: ___. The name is in the text field.':'Jeg vil gjerne ha en barnetallerken. Dyr: ___. Navnet står i tekstfeltet.'):(en?('I would like the '+dz+' kids\' plate. The name is in the text field.'):('Jeg vil gjerne ha barnetallerkenen «'+dz+'». Navnet står i tekstfeltet.'));
     if(!form.ide.value) form.ide.value=en?('I would like the '+dz+' sign'+(st?', standard size '+st:'')+(mn?', '+mn+' pieces (minimum)':'')+'.'):('Jeg vil gjerne ha skiltet «'+dz+'»'+(st?', standardstørrelse '+st:'')+(mn?', '+mn+' stk (minimum)':'')+'.');
     var pick=document.createElement('div'); pick.className='order-pick';
     var t=document.createElement('div'), b=document.createElement('b'); b.textContent=dz; t.appendChild(b);
@@ -52,6 +53,22 @@
     if(im){var i=document.createElement('img'); i.src='../img/'+im+(im==='sign-kids'?'.png':'.jpg'); i.alt=''; pick.appendChild(i);}
     pick.appendChild(t); form.insertBefore(pick,form.firstChild);
     var tx=form.tekst; if(tx) setTimeout(function(){tx.focus({preventScroll:true})},0);
+    if(kid){
+      var two=function(nb,en,tag){var w=document.createElement(tag||'span');var a=document.createElement('span');a.lang='nb';a.textContent=nb;var b=document.createElement('span');b.lang='en';b.textContent=en;w.appendChild(a);w.appendChild(b);return w};
+      var lab=form.querySelector('label[for="f-tekst"]'); if(lab){var req=lab.querySelector('.req'); lab.textContent=''; lab.appendChild(two('Navn på tallerkenen','Name on the plate')); if(req)lab.appendChild(req);}
+      var small=tx&&tx.parentNode.querySelector('small'); if(small){small.textContent=''; var sb=document.createElement('strong'); sb.appendChild(two('Skriv navnet nøyaktig slik det skal stå, og sjekk stavemåten én gang til.','Type the name exactly as it should appear, and check the spelling once more.')); small.appendChild(sb);}
+      var fld=document.createElement('div'); fld.className='field wide';
+      var ll=document.createElement('label'); ll.setAttribute('for','f-lev'); ll.appendChild(two('Henting eller sending','Pickup or shipping')); var rq=document.createElement('span'); rq.className='req'; rq.setAttribute('aria-hidden','true'); rq.textContent=' *'; ll.appendChild(rq);
+      lev=document.createElement('select'); lev.id='f-lev'; lev.name='lev';
+      [['','Velg …','Choose …'],['henting','Henting i Bergen (gratis)','Pickup in Bergen (free)'],['sending','Sending med Posten (89 kr, gratis ved 2 eller flere)','Shipping with Posten (NOK 89, free for 2 or more)']].forEach(function(o){var op=document.createElement('option'); op.value=o[0]; op.setAttribute('data-nb',o[1]); op.setAttribute('data-en',o[2]); op.textContent=en?o[2]:o[1]; lev.appendChild(op);});
+      fld.appendChild(ll); fld.appendChild(lev);
+      var tf=tx&&tx.closest('.field'); if(tf) tf.parentNode.insertBefore(fld,tf);
+      var nx=document.querySelector('.next'); if(nx){nx.textContent='';
+        [['Du sender e-posten','You send the email','Husk å sjekke at navnet er stavet riktig.','Remember to check the name is spelled correctly.'],
+         ['Du får ordrebekreftelse og betalingslenke','You get an order confirmation and a payment link','Navnet står i fet skrift – sjekk det en gang til.','The name is shown in bold – check it once more.'],
+         ['Du betaler','You pay','Da er navnet godkjent, og tallerkenen blir laget.','That approves the name, and the plate is made.']
+        ].forEach(function(r){var li=document.createElement('li'),bb=document.createElement('b');bb.appendChild(two(r[0],r[1]));li.appendChild(bb);li.appendChild(two(r[2],r[3]));nx.appendChild(li);});}
+    }
   }
   // chosen cutting board from the configurator (?valg=...)
   var B=window.WoodArcBoard, board=null;
@@ -69,13 +86,15 @@
     applyLang();
   }
   var L={
-    nb:{subj:'Forespørsel',name:'Navn',contact:'Kontakt',what:'Hva',wood:'Treslag',size:'Størrelse',text:'Tekst',idea:'Idé',when:'Når',hello:'Hei WoodArc,',end:'(Legg gjerne ved bilder eller skisser.)',missing:'Fyll ut feltene merket med *.',copied:'Kopiert!'},
-    en:{subj:'Request',name:'Name',contact:'Contact',what:'What',wood:'Wood',size:'Size',text:'Text',idea:'Idea',when:'When',hello:'Hi WoodArc,',end:'(Feel free to attach photos or sketches.)',missing:'Please fill in the fields marked *.',copied:'Copied!'}
+    nb:{subj:'Forespørsel',name:'Navn',contact:'Kontakt',what:'Hva',wood:'Treslag',size:'Størrelse',text:'Tekst',idea:'Idé',when:'Når',deliv:'Levering',hello:'Hei WoodArc,',end:'(Legg gjerne ved bilder eller skisser.)',missing:'Fyll ut feltene merket med *.',copied:'Kopiert!'},
+    en:{subj:'Request',name:'Name',contact:'Contact',what:'What',wood:'Wood',size:'Size',text:'Text',idea:'Idea',when:'When',deliv:'Delivery',hello:'Hi WoodArc,',end:'(Feel free to attach photos or sketches.)',missing:'Please fill in the fields marked *.',copied:'Copied!'}
   };
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var t=L[lang()], bad=null;
+    if(lev) t=Object.assign({},t,{text:lang()==='en'?'Name on the plate':'Navn på tallerkenen'});
     (board?['navn','kontakt','hva']:['navn','kontakt','hva','ide']).forEach(function(n){var f=form[n];var ok=f.value.trim()!=='';f.classList.toggle('invalid',!ok);if(!ok&&!bad)bad=f});
+    if(lev){var okl=lev.value!=='';lev.classList.toggle('invalid',!okl);if(!okl&&!bad)bad=lev}
     if(bad){bad.focus();alertBox(t.missing);return}
     alertBox('');
     var what=form.hva.options[form.hva.selectedIndex].textContent;
@@ -84,6 +103,7 @@
       t.wood+': '+form.treslag.options[form.treslag.selectedIndex].textContent,
       form.storrelse.value.trim()?t.size+': '+form.storrelse.value.trim():null,
       form.nar.value.trim()?t.when+': '+form.nar.value.trim():null,
+      lev&&lev.value?t.deliv+': '+lev.options[lev.selectedIndex].textContent:null,
       form.tekst.value.trim()?'\n'+t.text+':\n'+form.tekst.value.trim():null,
       board?'\n'+B.emailLines(board).join('\n'):null,
       form.ide.value.trim()?'\n'+t.idea+':\n'+form.ide.value.trim():null,
