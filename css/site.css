@@ -487,14 +487,10 @@ footer .foot-info a:hover{color:#fff;text-decoration:underline}
 @media (min-width:901px) and (max-width:1020px){.top{gap:12px}.top nav{gap:13px;font-size:13.5px}}
 
 /* payment logos */
-.pay{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}
-.pay img{height:30px;width:auto;margin:-6px 0}
-.pay img[alt="Mastercard"]{height:24px;margin:-3px 0}
+.pay{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pay img{height:26px;width:auto;margin:0;border-radius:4px}
+.pay img.vipps{height:18px;border-radius:0}
 .pay b{font-weight:800;font-size:15px;letter-spacing:-.01em;line-height:1}
-footer .pay img{height:28px;filter:brightness(0) invert(1);opacity:.7}
-.pay img.vipps,footer .pay img.vipps{height:15px;margin:0;filter:none;opacity:1}
-footer .pay b{color:#fff;opacity:.7;font-size:14px}
 .pay-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-6px 0 22px;font-size:14px;color:var(--muted)}
-.pay-row .pay img{opacity:.75}
-.pay-row .pay b{color:var(--ink);opacity:.75}
-.pay-row .pay img.vipps{opacity:1}
+footer .pay img{height:26px;filter:none;opacity:1}
+footer .pay img.vipps{height:18px}
