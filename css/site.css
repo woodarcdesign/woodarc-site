@@ -500,3 +500,5 @@ footer .pay img.vipps{height:18px}
 .multi-banner .mb-text b{font-size:20px;letter-spacing:-.01em}
 .multi-banner .mb-text>span{font-size:15px;line-height:1.5}
 @media (max-width:640px){.multi-banner{padding:20px}.multi-banner .btn{width:100%;justify-content:center}}
+
+@media (min-width:901px){.signs3.sq{grid-template-columns:repeat(4,1fr)}}
