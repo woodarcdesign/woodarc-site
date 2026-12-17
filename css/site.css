@@ -364,11 +364,6 @@ html[data-lang="en"] .signs3 figure.drawing figcaption b::after{content:" · dra
 .signs3 .cap .size{color:var(--muted)}
 .signs3 .cap .go{color:var(--oak);font-weight:600;white-space:nowrap}
 .gallery>.wrap>.note{font-size:14.5px;color:var(--muted);margin:18px 0 0}
-.order-pick{display:flex;gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:22px;box-shadow:var(--shadow)}
-.order-pick img{width:120px;height:90px;object-fit:cover;border-radius:10px;flex:none}
-.order-pick b{display:block;font-size:16px}
-.order-pick span{color:var(--muted);font-size:14px}
-.order-pick a{display:inline-block;margin-top:4px;font-size:14px;color:var(--oak)}
 
 /* Option chips on the signs page */
 .chips{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
@@ -502,3 +497,5 @@ footer .pay{gap:8px}
 @media (max-width:640px){.multi-banner{padding:20px}.multi-banner .btn{width:100%;justify-content:center}}
 
 @media (min-width:901px){.signs3.sq{grid-template-columns:repeat(4,1fr)}}
+
+@media (max-width:480px){.longword{font-size:min(40px,8.4vw)!important}}
