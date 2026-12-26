@@ -33,7 +33,7 @@
   function cards(){
     document.querySelectorAll('.pk').forEach(function(c){
       var n=count(c.dataset.id), full=cart.length>=MAX; c.classList.toggle('on',n>0);
-      c.querySelector('.add').hidden=n>0; c.querySelector('.cnt').hidden=n===0; c.querySelector('.cnt output').textContent=n; c.querySelector('.more').disabled=full; c.querySelector('.add').disabled=full; c.querySelector('.hit').disabled=full&&!n;
+      c.querySelector('.add').hidden=n>0; c.querySelector('.cnt').hidden=n===0; c.querySelector('.cnt output').textContent=n; c.querySelector('.more').disabled=full; c.querySelector('.add').disabled=full;
     });
     var n=cart.length, b=$('kd-bar'); b.hidden=n===0||!$('lag').hidden; document.body.classList.toggle('hasbar',!b.hidden); if(!n)return;
     set($('kd-barn'),[n===1?'1 tallerken valgt':n+' tallerkener valgt',n===1?'1 plate chosen':n+' plates chosen']);
@@ -87,10 +87,25 @@
   function decode(c){try{var s=atob(c.replace(/-/g,'+').replace(/_/g,'/')),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return new TextDecoder().decode(b).split('|').map(function(x){var k=x.indexOf(':'),a=D.filter(function(q){return q.c===x.slice(0,k)})[0];return a&&{a:a,n:x.slice(k+1),no:!x.slice(k+1)}}).filter(Boolean)}catch(e){return[]}}
   window.WoodArcPlate={code:code,decode:decode};
 
+  /* ---- click on a picture: the pop-up in look.js. b = the plate with the measurements (photo pixels), cm = width, height, y = top and bottom of the part shown */
+  var LK={katt:{i:'kids-blank-cat.jpg',b:[27,302,662,458],cm:['20','14'],y:[40,900],bg:'#EBD9C6'},ugle:{i:'kids-owl.jpg',b:[34,144,466,625],cm:['14','20'],y:[90,910],bg:'#DDC8B5'},rev:{i:'kids-fox.jpg',b:[25,266,432,324],cm:['20','14'],y:[180,740],bg:'#E6D4C3'},elefant:{i:'kids-elephant.jpg',b:[45,202,477,536],cm:['16','20'],y:[140,880],bg:'#E3CFBC'},hai:{i:'kids-shark.jpg',b:[43,81,529,729],cm:['14','20'],y:[30,930],bg:'#E8D2BF'},kanin:{i:'kids-rabbit.jpg',b:[58,108,428,652],cm:['13','20'],y:[60,900],bg:'#DBC8B8'},dinosaur:{i:'kids-dinosaur.jpg',b:[22,175,506,527],cm:['17','18'],y:[90,840],bg:'#E8D5C4'},
+    bjorn:{b:[33,68,392,535],cm:[0,'20'],y:[20,655],bg:'#E0D8D5'},skilpadde:{b:[31,85,387,464],cm:[0,'20'],y:[40,610],bg:'#EBE3E0'},fisk:{b:[23,153,409,342],cm:['20',0],y:[100,630],bg:'#EFE7E4'},hval:{b:[16,126,416,396],cm:['20',0],y:[80,660],bg:'#EFE8E5'}};
+  var go=-1, look=WoodArcLook({max:MAX,count:count,total:function(){return cart.length},add:add,take:take,cards:cards,
+    more:['Legg til én til','Add one more'],order:['Bestill denne tallerkenen','Order this plate'],go:['Skriv navn og betal','Add name and pay'],
+    /* the plate that opens first in the order: the new one, or the first of this kind without a name */
+    buy:function(id){if(!count(id)){add(id);go=cart.length-1;return} for(var i=0;i<cart.length;i++)if(cart[i].a.id===id&&(go<0||!cart[i].no&&!cart[i].n.trim()&&(cart[go].no||cart[go].n.trim())))go=i},
+    spec:function(id){
+      var d=find(id), l=LK[id];
+      return{img:IMG+(l.i||d.i),W:900,H:d.dr?675:900,soft:d.dr?14:36,bg:l.bg,box:l.b,cm:l.cm,view:[-70,l.y[0],980,l.y[1]-l.y[0]],name:d.n,price:[kr(PRICE),kr(PRICE)],
+        size:['Ca. '+d.d,'Approx. '+d.d],wood:['Massiv bøk','Solid beech'],
+        note:d.dr?['Tegning som viser begge sidene. Med eller uten navn, du velger i neste steg.','Drawing showing both sides. With or without a name, you choose in the next step.']:['Bildet viser begge sidene. Med eller uten navn, du velger i neste steg.','The picture shows both sides. With or without a name, you choose in the next step.'],
+        draw:id==='katt'?function(p,el){var a=d.at;el('text',{x:0,y:13,'text-anchor':'middle','font-family':'Plate, Arial, sans-serif','font-size':a[2]/.716,fill:'#65401f',transform:'translate('+a[0]+' '+a[1]+') rotate('+a[4]+')'},p).textContent='Ella'}:null}
+    }});
+
   function jump(t){window.scrollTo({top:t,left:0,behavior:'instant'});setTimeout(function(){window.scrollTo({top:t,left:0,behavior:'instant'})},30)}
   function order(){
     if($('lag').hidden)y=window.scrollY; $('kd-start').hidden=true; $('lag').hidden=false; cards(); rows();
-    var i=0; while(i<cart.length&&(cart[i].no||cart[i].n.trim()))i++; if(i>=cart.length)i=cart.length-1; on(i); sum(); jump(0); $('kd-h').focus({preventScroll:true});
+    var i=0; while(i<cart.length&&(cart[i].no||cart[i].n.trim()))i++; if(i>=cart.length)i=cart.length-1; if(go>=0&&go<cart.length)i=go; go=-1; on(i); sum(); jump(0); $('kd-h').focus({preventScroll:true});
     if(matchMedia('(hover:hover)').matches&&!cart[i].no)$('kd-n'+i).focus({preventScroll:true});
   }
   function gallery(){var was=!$('lag').hidden; $('lag').hidden=true; $('kd-start').hidden=false; cards(); if(was)jump(y||$('velg').getBoundingClientRect().top+window.scrollY-84)}
@@ -101,7 +116,7 @@
   window.addEventListener('hashchange',route);
   document.querySelectorAll('.pk').forEach(function(c){
     var id=c.dataset.id; function up(){add(id);cards()} function dn(){take(id);cards()}
-    c.querySelector('.hit').addEventListener('click',function(){var n=count(id);if(!n)up();else if(n===1)dn()});
+    c.querySelector('.hit').addEventListener('click',function(){look(id)});
     c.querySelector('.add').addEventListener('click',function(){up();c.querySelector('.more').focus({preventScroll:true})}); c.querySelector('.more').addEventListener('click',up); c.querySelector('.less').addEventListener('click',dn);
   });
   $('kd-baropen').addEventListener('click',function(){location.hash='bestill'});

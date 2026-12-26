@@ -164,7 +164,7 @@
   function cards(){
     var n=cart.length, mx=n>=MAX;
     document.querySelectorAll('.pk').forEach(function(c){
-      var k=count(c.dataset.id); c.classList.toggle('on',k>0); c.querySelector('.add').hidden=k>0; c.querySelector('.cnt').hidden=k===0; c.querySelector('.cnt output').textContent=k; c.querySelector('.more').disabled=mx; c.querySelector('.add').disabled=mx; c.querySelector('.hit').disabled=mx&&!k;
+      var k=count(c.dataset.id); c.classList.toggle('on',k>0); c.querySelector('.add').hidden=k>0; c.querySelector('.cnt').hidden=k===0; c.querySelector('.cnt output').textContent=k; c.querySelector('.more').disabled=mx; c.querySelector('.add').disabled=mx; 
     });
     var b=$('sd-bar'); b.hidden=!n||!$('lag').hidden; document.body.classList.toggle('hasbar',!b.hidden); if(!n)return;
     set($('sd-barn'),[n===1?'1 skilt valgt':n+' skilt valgt',n===1?'1 sign chosen':n+' signs chosen']);
@@ -307,13 +307,30 @@
   document.querySelectorAll('[data-l],.lang-btn').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){cards();if(!$('lag').hidden)open(act)},0)})});
   document.querySelectorAll('.pk').forEach(function(c){
     var id=c.dataset.id; function up(){add(id);cards()} function dn(){take(id);cards()}
-    c.querySelector('.hit').addEventListener('click',function(){var n=count(id);if(!n)up();else if(n===1)dn()});
+    c.querySelector('.hit').addEventListener('click',function(){look(id)});
     c.querySelector('.add').addEventListener('click',function(){up();c.querySelector('.more').focus({preventScroll:true})}); c.querySelector('.more').addEventListener('click',up); c.querySelector('.less').addEventListener('click',dn);
   });
 
+  /* ---- click on a picture: the pop-up in look.js */
+  /* where the sign is in its photo: x, y, width, height (photo pixels) */
+  var BOX={fjellro:[95,151,1007,535],fjordglott:[96,175,992,485],sjoro:[96,117,996,612],husnummer:[96,259,991,336],navneskilt:[96,208,1001,430],bryggen:[96,72,984,692],familiehjerte:[227,68,727,716],bryllupshjerte:[222,67,745,738],barnerom:[2,2,855,368],butikkskilt:[809,194,602,280]};
+  var go=-1, look=WoodArcLook({max:MAX,count:count,total:function(){return cart.length},add:add,take:take,cards:cards,
+    more:['Legg til ett til','Add one more'],order:['Bestill dette skiltet','Order this sign'],go:['Skriv tekst og betal','Add text and pay'],
+    /* the sign that opens first in the order: the new one, or the first of this kind without text */
+    buy:function(id){if(!count(id)){add(id);go=cart.length-1;return} for(var i=0;i<cart.length;i++)if(cart[i].d.id===id&&(go<0||!full(cart[i])&&full(cart[go])))go=i},
+    spec:function(id){
+      var d=find(id), own=!!d.own, b=BOX[id], kid=id==='barnerom', x=d.tri?[' per skilt',' each']:['',''], ex=['Teksten på bildet er et eksempel. Du skriver din egen i neste steg.','The text in the picture is an example. You type your own in the next step.'];
+      return{img:thumb({d:d}),W:kid?859:d.tri?1500:own?1000:1200,H:kid?372:d.tri?760:own?473:900,cut:kid,box:b,side:d.tri?'r':'l',cm:d.d.replace(' cm','').split(' × '),
+        view:own?[20,0,960,473]:d.tri?[60,10,1480,710]:[b[0]-100,b[1]-40,b[2]+140,b[3]+(b[3]>650?230:150)],
+        name:d.tri?[d.n[0]+', 3 stk',d.n[1]+', set of 3']:d.n, price:own?['Fra '+kr(d.p),'From '+kr(d.p)]:[kr(d.p),kr(d.p)],
+        size:own?['30, 40 eller 60 cm bredt','30, 40 or 60 cm wide']:['Ca. '+d.d+x[0],'Approx. '+d.d.replace(/,/g,'.')+x[1]],
+        wood:kid?['Eik','Oak']:['Eik (inne) eller malmfuru (ute)','Oak (indoors) or pine heartwood (outdoors)'],
+        note:own?['Bildet er et eksempel. Du laster opp ditt eget og skriver teksten i neste steg.','The picture is an example. You upload your own and type the text in the next step.']:ex}
+    }});
+
   /* two views: the pictures, and the order (#bestill). #sjoro opens the order with that sign in it */
   function jump(to){window.scrollTo({top:to,left:0,behavior:'instant'});setTimeout(function(){window.scrollTo({top:to,left:0,behavior:'instant'})},30)}
-  function order(){if($('lag').hidden)y=window.scrollY;$('sg-start').hidden=true;$('lag').hidden=false;cards();var i=0;while(i<cart.length&&full(cart[i]))i++;open(i<cart.length?i:cart.length-1);jump(0)}
+  function order(){if($('lag').hidden)y=window.scrollY;$('sg-start').hidden=true;$('lag').hidden=false;cards();var i=0;while(i<cart.length&&full(cart[i]))i++;if(go>=0&&go<cart.length)i=go;go=-1;open(i<cart.length?i:cart.length-1);jump(0)}
   function gallery(){var was=!$('lag').hidden;$('lag').hidden=true;$('sg-start').hidden=false;cards();if(was)jump(y||$('velg').getBoundingClientRect().top+window.scrollY-84)}
   function route(){
     var h=location.hash.slice(1); if(find(h)){if(!count(h))add(h);history.replaceState(null,'','#bestill');h='bestill'}
