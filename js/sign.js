@@ -15,6 +15,7 @@
    {id:'husnummer',n:['Husnummer','House number'],p:549,d:'30 × 10 cm',i:'blank-house-number.jpg',t:'sign-house-number.jpg',f:'moderne',l:[L(354,534,212,240,4,'27','Nummer','Number'),L(532,437,54,415,18,'SOLBAKKEN','Gate','Street','start'),L(532,497,36,415,24,'5052 BERGEN','Linje 2 (valgfri)','Line 2 (optional)','start',1)]},
    {id:'fjordglott',n:['Fjordgløtt','Fjordgløtt'],p:690,d:'30,5 × 15 cm',i:'blank-fjordglott.jpg',t:'sign-fjordglott.jpg',f:'klassisk',l:[L(593,610,94,890,18,'FJORDGLØTT','Navn på hytta eller familien','Cabin or family name')]},
    {id:'bryggen',n:['Bryggen','Bryggen'],p:690,d:'24 × 16,5 cm',i:'blank-bryggen.jpg',t:'sign-bryggen.jpg',f:'klassisk',l:[L(592,537,62,500,18,'FAMILIEN','Linje 1 (valgfri)','Line 1 (optional)','middle',1),L(588,690,128,800,14,'HANSEN','Navn','Name')]},
+   {id:'velkommen',n:['Velkommen','Welcome'],p:749,d:'32 × 18 cm',i:'blank-velkommen.jpg',t:'sign-velkommen.jpg',f:'play',l:[L(645,473,112,665,14,'Velkommen','Tekst','Text')]},
    {id:'familiehjerte',n:['Familiehjerte','Family heart'],p:549,d:'17 × 17 cm',i:'blank-heart-berg.jpg',t:'sign-heart-berg.jpg',f:'klassisk',l:[L(593,420,44,420,16,'FAMILIEN','Linje 1 (valgfri)','Line 1 (optional)','middle',1),L(593,540,96,430,12,'BERG','Navn','Name')]},
    {id:'bryllupshjerte',n:['Bryllupshjerte','Wedding heart'],p:549,d:'17 × 17 cm',i:'blank-heart-wedding.jpg',t:'sign-heart-wedding.jpg',f:'play',l:[L(594,535,72,470,24,'Elin & Marius','To navn','Two names')]},
    {id:'butikkskilt',n:['Butikkskilt','Shop signs'],p:747,d:'15 × 7 cm',q:['3 stk, 249 kr per stk','3 pcs, 249 kr each'],tri:1,t:'sign-shop-tre.jpg',f:'play',l:[L(0,0,0,0,22,'Nye modeller','Skilt 1','Sign 1'),L(0,0,0,0,22,'New Year Collection','Skilt 2','Sign 2'),L(0,0,0,0,22,'Worldwide Shipping','Skilt 3','Sign 3')]},
@@ -31,11 +32,11 @@
    {g:['Sans serif','Sans serif'],low:0,f:[['moderne','Oswald SemiBold','Oswald SemiBold'],['ren','Outfit Bold','Outfit Bold'],['rund','Fredoka SemiBold','Fredoka SemiBold']]}];
   var F=[]; FG.forEach(function(g){g.f.forEach(function(f){F.push({id:f[0],fam:'Sg-'+f[0],n:[f[1],f[2]],low:g.low,k:f[0]==='smal'||g.g[1]==='Script'?1.32:g.low?1.12:1})})});
   /* room below the last line before it meets the border or motif (photo pixels) */
-  var ROOM={fjellro:50,sjoro:26,fjordglott:38,bryggen:32,familiehjerte:38,bryllupshjerte:24,butikkskilt:60};
+  var ROOM={velkommen:20,fjellro:50,sjoro:26,fjordglott:38,bryggen:32,familiehjerte:38,bryllupshjerte:24,butikkskilt:60};
   /* room above each line */
-  var HEAD={fjellro:[118],sjoro:[138],fjordglott:[112],bryggen:[72,132],familiehjerte:[56,104],bryllupshjerte:[80]};
+  var HEAD={velkommen:[122],fjellro:[118],sjoro:[138],fjordglott:[112],bryggen:[72,132],familiehjerte:[56,104],bryllupshjerte:[80]};
   var NS='http://www.w3.org/2000/svg', $=function(i){return document.getElementById(i)};
-  var MAX=5, cart=[], KO={fjellro:'fj',sjoro:'sj',husnummer:'hu',fjordglott:'fg',bryggen:'br',familiehjerte:'fh',bryllupshjerte:'bh',butikkskilt:'bu',navneskilt:'na',barnerom:'ba',eget:'eg'};
+  var MAX=5, cart=[], KO={velkommen:'ve',fjellro:'fj',sjoro:'sj',husnummer:'hu',fjordglott:'fg',bryggen:'br',familiehjerte:'fh',bryllupshjerte:'bh',butikkskilt:'bu',navneskilt:'na',barnerom:'ba',eget:'eg'};
   /* every sign in the order is one item; S is the one being edited */
   function item(d){return{d:d,f:d.f,place:'inne',t:{},pic:null,img:null,shape:'rekt',size:'40',lay:'v',thr:135,inv:false,name:''}}
   var S=item(D[0]), act=0, y=0;
@@ -313,7 +314,7 @@
 
   /* ---- click on a picture: the pop-up in look.js */
   /* where the sign is in its photo: x, y, width, height (photo pixels) */
-  var BOX={fjellro:[95,151,1007,535],fjordglott:[96,175,992,485],sjoro:[96,117,996,612],husnummer:[96,259,991,336],navneskilt:[96,208,1001,430],bryggen:[96,72,984,692],familiehjerte:[227,68,727,716],bryllupshjerte:[222,67,745,738],barnerom:[2,2,855,368],butikkskilt:[809,194,602,280]};
+  var BOX={velkommen:[96,143,996,560],fjellro:[95,151,1007,535],fjordglott:[96,175,992,485],sjoro:[96,117,996,612],husnummer:[96,259,991,336],navneskilt:[96,208,1001,430],bryggen:[96,72,984,692],familiehjerte:[227,68,727,716],bryllupshjerte:[222,67,745,738],barnerom:[2,2,855,368],butikkskilt:[809,194,602,280]};
   var go=-1, look=WoodArcLook({max:MAX,count:count,total:function(){return cart.length},add:add,take:take,cards:cards,
     more:['Legg til ett til','Add one more'],order:['Bestill dette skiltet','Order this sign'],go:['Skriv tekst og betal','Add text and pay'],
     /* the sign that opens first in the order: the new one, or the first of this kind without text */
