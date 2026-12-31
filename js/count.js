@@ -1,13 +1,13 @@
 /* Visitor statistics: woodarc.goatcounter.com. No cookies and nothing stored in the visitor's browser.
    Sends only: page, page title, which site the visitor came from (no search text or parameters) and utm_ campaign tags.
-   Never sends what customers type. To leave out your own visits, open woodarc.no/#ikke-tell once in each browser (#tell counts again). */
+   Never sends what customers type. To leave out your own visits, open woodarc.no/#dont-count once in each browser (#count counts again). */
 (function(){
   var TO='https://woodarc.goatcounter.com/count';
   function own(){
     var h=location.hash, v=null;
     try{
-      if(h==='#ikke-tell'){localStorage.setItem('woodarc-ikke-tell','1');alert('Besøk fra denne nettleseren telles ikke.')}
-      if(h==='#tell'){localStorage.removeItem('woodarc-ikke-tell');alert('Besøk fra denne nettleseren telles igjen.')}
+      if(h==='#dont-count'||h==='#ikke-tell'){localStorage.setItem('woodarc-ikke-tell','1');alert('Visits from this browser are not counted.')}
+      if(h==='#count'||h==='#tell'){localStorage.removeItem('woodarc-ikke-tell');alert('Visits from this browser are counted again.')}
       v=localStorage.getItem('woodarc-ikke-tell');
     }catch(e){}
     return v==='1';
@@ -29,7 +29,7 @@
       if(!navigator.sendBeacon||!navigator.sendBeacon(u))new Image().src=u;
     }catch(e){}
   }
-  /* A step in an order, e.g. "til-betaling-skilt". Must never stop the order itself. */
+  /* A step in an order, e.g. "to-payment-signs". Must never stop the order itself. */
   window.waCount=function(name,title){send({p:name,t:title,e:'true'})};
   var d={p:location.pathname.replace(/index\.html$/,''),t:document.title}, r=from(), t=tags();
   if(r)d.r=r; if(t)d.q='?'+t;

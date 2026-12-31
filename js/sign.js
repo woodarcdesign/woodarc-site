@@ -280,7 +280,7 @@
   }
   $('sd-go').addEventListener('click',function(){
     if(!check())return; var c=code(), e=en();
-    $('py-o').value=c;$('py-l').value=e?'en':'nb';$('sd-pay').action=PAY;if(window.waCount)waCount('til-betaling-skilt','Til betaling: skilt');$('sd-pay').submit();
+    $('py-o').value=c;$('py-l').value=e?'en':'nb';$('sd-pay').action=PAY;if(window.waCount)waCount('to-payment-signs','Clicked through to payment: signs');$('sd-pay').submit();
   });
   $('sd-more').addEventListener('click',function(){location.hash='skilt'});
   $('sd-nextsign').addEventListener('click',function(){open(+this.dataset.i,true)});

@@ -73,7 +73,7 @@
     var body=lines.join('\n'), subject=t.subj+': '+what+' – '+form.navn.value.trim();
     document.getElementById('fallback-text').value='Til: post@woodarc.no\nEmne: '+subject+'\n\n'+body;
     document.getElementById('fallback').hidden=false;
-    if(window.waCount)waCount('kontaktskjema','Kontaktskjema sendt til e-postprogram');
+    if(window.waCount)waCount('contact-form','Used the contact form');
     location.href='mailto:post@woodarc.no?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   });
   function alertBox(msg){var a=document.getElementById('formmsg');if(!a){a=document.createElement('p');a.id='formmsg';a.className='formmsg';a.setAttribute('role','alert');form.querySelector('.submit').prepend(a)}a.textContent=msg;a.hidden=!msg}
