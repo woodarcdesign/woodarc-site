@@ -125,7 +125,7 @@
     var bad=-1; cart.forEach(function(p,i){var m=!p.no&&!p.n.trim(); $('kd-n'+i).classList.toggle('bad',m); if(m&&bad<0)bad=i});
     if(bad>=0){var m=$('kd-msg'); m.textContent=(en()?'Type the name for ':'Skriv navnet til ')+cart[bad].a.n[en()].toLowerCase()+(en()?', or tick «No name».':', eller kryss av for «Uten navn».'); $('kd-n'+bad).focus(); m.hidden=false; return}
     var c=code();
-    $('py-o').value=c;$('py-l').value=en()?'en':'nb';$('kd-pay').action=PAY;$('kd-pay').submit();
+    $('py-o').value=c;$('py-l').value=en()?'en':'nb';$('kd-pay').action=PAY;if(window.waCount)waCount('til-betaling-tallerken','Til betaling: barnetallerken');$('kd-pay').submit();
   });
   document.querySelectorAll('[data-l],.lang-btn').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){cards();if(!$('lag').hidden){var a=act;rows();on(a);sum()}},0)})});
   var o=new URLSearchParams(location.search).get('o'), q=o?decode(o).slice(0,MAX):[];
